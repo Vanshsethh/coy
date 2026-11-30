@@ -36,30 +36,43 @@ coy/
 npm install
 ```
 
-### 2. Start PostgreSQL
+### 2. Start the complete stack with Docker
+
+```bash
+docker compose up --build
+```
+
+This starts PostgreSQL, the Express API, and the production React frontend together. Open
+`http://localhost:5173`; the API is available at `http://localhost:4000/api/v1`.
+The backend automatically seeds the demo data when the database is empty.
+
+To stop the stack, run `docker compose down`. Add `-v` only when you intentionally want to
+remove the persisted demo database.
+
+### 3. Run services locally instead
 
 Using Docker Compose:
 
 ```bash
-docker compose up -d
+docker compose up -d postgres
 ```
 
 Or point `DATABASE_URL` in `backend/.env` to your local PostgreSQL instance.
 
-### 3. Configure environment
+### 4. Configure environment
 
 ```bash
 cp backend/.env.example backend/.env
 cp frontend/.env.example frontend/.env
 ```
 
-### 4. Seed the database (36 profiles)
+### 5. Seed the database (36 profiles)
 
 ```bash
 npm run seed
 ```
 
-### 5. Run locally
+### 6. Run locally
 
 ```bash
 npm run dev

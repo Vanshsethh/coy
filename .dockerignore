@@ -1,0 +1,13 @@
+# Keep host-specific dependencies, build products, and secrets out of images.
+**/node_modules
+**/dist
+**/build
+**/coverage
+**/.env
+**/.env.*
+**/*.tsbuildinfo
+.git
+.gitignore
+.DS_Store
+*.log
+
