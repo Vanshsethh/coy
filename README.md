@@ -4,6 +4,10 @@
 
 Coy Discover is a full-stack dating/discovery demo inspired by familiar swipe interactions. It is designed around one core product rule: **people never see who liked them unless they like that person back.**
 
+## Live demo
+
+Try the deployed app: **[coy-sable.vercel.app](https://coy-sable.vercel.app/)**
+
 ## What’s included
 
 - A welcoming Home screen that takes people into Discover.
