@@ -14,6 +14,12 @@ import { createHealthRouter } from './modules/health/health.routes.js';
 export function createApp(db: DbPool = getPool()): Express {
   const app = express();
 
+  // Render terminates TLS before forwarding requests to this service. Trust exactly
+  // that proxy so rate limiting uses the real client address, not Render's address.
+  if (env.NODE_ENV === 'production') {
+    app.set('trust proxy', 1);
+  }
+
   app.use(helmet());
   app.use(cors(corsOptions));
   app.use(express.json({ limit: '100kb' }));

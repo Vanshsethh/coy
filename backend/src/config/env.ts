@@ -21,5 +21,18 @@ if (!parsed.success) {
   process.exit(1);
 }
 
+if (parsed.data.NODE_ENV === 'production') {
+  const missingProductionVariables = ['DATABASE_URL', 'CLIENT_URL'].filter(
+    (key) => !process.env[key]?.trim()
+  );
+
+  if (missingProductionVariables.length > 0) {
+    console.error(
+      `Missing required production environment variable(s): ${missingProductionVariables.join(', ')}`
+    );
+    process.exit(1);
+  }
+}
+
 export const env = parsed.data;
 

@@ -29,6 +29,8 @@ Render provides `PORT` automatically—do not override it. The API health check 
 
 The backend runs `npm ci && npm run build --workspace=backend`, then `npm --workspace=backend run start`. When the connected database is empty, it automatically seeds the 36 demo profiles and 8 hidden incoming likes.
 
+> The API intentionally refuses to start in production if `DATABASE_URL` or `CLIENT_URL` is missing. This prevents accidental deployment with local development defaults.
+
 ## 3. Vercel: frontend
 
 1. Import the same GitHub repository into Vercel.
